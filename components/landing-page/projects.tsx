@@ -8,12 +8,10 @@ import {
   SiPrisma,
   SiPostgresql,
   SiDocker,
-  SiFlask,
   SiDjango,
-  SiRedux,
 } from "react-icons/si";
 import { FaReact, FaCss3Alt } from "react-icons/fa";
-import { Palette, SearchCheck, Atom } from "lucide-react";
+import { Palette, SearchCheck, Atom, Bot, Zap } from "lucide-react";
 
 export default function Projects(): React.ReactElement {
   type Project = {
@@ -34,15 +32,35 @@ export default function Projects(): React.ReactElement {
     { name: "Prisma", logo: <SiPrisma size={40} /> },
     { name: "PostgreSQL", logo: <SiPostgresql size={40} /> },
     { name: "Jotai", logo: <Atom size={40} /> },
-    { name: "Redux", logo: <SiRedux size={40} /> },
+    { name: "DSPy", logo: <Bot size={40} /> },
     { name: "UI/UX", logo: <Palette size={40} /> },
     { name: "Technical SEO", logo: <SearchCheck size={40} /> },
     { name: "Docker", logo: <SiDocker size={40} /> },
-    { name: "Flask", logo: <SiFlask size={40} /> },
+    { name: "FastAPI", logo: <Zap size={40} /> },
     { name: "Django", logo: <SiDjango size={40} /> },
   ];
 
   const experienceData: Project[] = [
+    {
+      id: 7,
+      title: "Unravel.tech",
+      description:
+        "Designed and shipped multi-agent AI workflows using DSPy, ReAct orchestration, and evaluation-driven optimization. Built RAG and semantic-search pipelines (Pinecone), delivered streaming inline Chart.js widgets, and improved observability/data infrastructure with Snowflake and Langfuse instrumentation.",
+      skills: [
+        "React",
+        "NextJS",
+        "PostgreSQL",
+        "DSPy",
+        "CrewAI",
+        "FastAPI",
+        "UI/UX",
+        "Docker",
+      ],
+      image: "/images/unravel-tech.png",
+      link: "https://unravel.tech",
+      duration: "Aug'25 - Present",
+      position: "SDE2 • Pune, India",
+    },
     {
       id: 1,
       title: "Surety Seven",
@@ -63,7 +81,7 @@ export default function Projects(): React.ReactElement {
       ],
       image: "/images/surety-seven.png", // Placeholder image path
       link: "https://suretyseven.com", // Placeholder link
-      duration: "Feb'24 - Present",
+      duration: "Feb'24 - Aug'25",
       position: "Full Stack Developer",
     },
     {
@@ -106,36 +124,6 @@ export default function Projects(): React.ReactElement {
       link: "https://kaksha.ai",
       duration: "Sep'23 - Jan'24",
       position: "Software Engineer Intern",
-    },
-    {
-      id: 6,
-      title: "TodoList",
-      description:
-        "I know TodoList is the 'hello world' of development but developed a personal project to learn Django and Redux, building a full-stack task management application. Integrated a Django REST API with PostgreSQL for persistent storage, and added user authentication with JWT. ",
-      skills: [
-        "Django",
-        "Redux",
-        "React",
-        "PostgreSQL",
-        "CSS",
-        "UI/UX",
-        "JWT Authentication",
-      ],
-      image: "/images/todolist.png",
-      link: "https://atlabs-todo.vercel.app/",
-      duration: "Apr'25",
-      position: "Personal Project",
-    },
-    {
-      id: 5,
-      title: "Web Browser Query Agent",
-      description:
-        "This AI-powered intelligent agent streamlines information retrieval by proactively understanding user intent and delivering concise, validated insights. It optimizes efficiency by leveraging historical data and, when necessary, performing real-time web scrapes to provide actionable summaries.",
-      skills: ["Next", "React", "PostgreSQL", "CSS", "UI/UX"],
-      image: "/images/todolist.png",
-      link: "https://github.com/aviraltuteja/WebBrowserQueryAgent",
-      duration: "Jun'25",
-      position: "Personal Project",
     },
   ];
 
