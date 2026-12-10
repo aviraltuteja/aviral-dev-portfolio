@@ -18,17 +18,20 @@ export default function SmoothScroll({
       wheelMultiplier: wheelMx ? wheelMx : 0.5,
     });
 
+    let frameId: number;
+
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      frameId = requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    frameId = requestAnimationFrame(raf);
 
     return () => {
-      // If needed: lenis.destroy()
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
     };
-  }, []);
+  }, [lerp, wheelMx]);
 
   return <>{children}</>;
 }

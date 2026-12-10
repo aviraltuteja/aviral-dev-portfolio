@@ -4,8 +4,7 @@ import { useState } from "react";
 
 import { profile, socials } from "@/lib/portfolio-data";
 
-/** Shared closing block. `previousHref` points at the pre-redesign edition of
- *  whichever page is rendering it. */
+/** Shared closing block. */
 export default function Footer({
   heading = (
     <>

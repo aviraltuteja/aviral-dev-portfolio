@@ -21,7 +21,7 @@ export default function AboutPage(): React.ReactElement {
         <Cycle />
         <FieldNotes />
         <Thesis />
-        <Footer previousHref="/about/v1" />
+        <Footer />
       </SmoothScroll>
     </main>
   );

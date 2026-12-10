@@ -16,7 +16,7 @@ export default function Journey(): React.ReactElement {
       <SmoothScroll lerp={0.12} wheelMx={1}>
         <JourneyHero />
         <Timeline />
-        <Footer previousHref="/journey/v1" />
+        <Footer />
       </SmoothScroll>
     </main>
   );
