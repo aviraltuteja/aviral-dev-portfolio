@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+
 import { profile, socials } from "@/lib/portfolio-data";
 
 /** Shared closing block. `previousHref` points at the pre-redesign edition of
  *  whichever page is rendering it. */
 export default function Footer({
-  previousHref = "/v1",
   heading = (
     <>
       Let&rsquo;s build
@@ -16,7 +15,6 @@ export default function Footer({
     </>
   ),
 }: {
-  previousHref?: string;
   heading?: React.ReactNode;
 }): React.ReactElement {
   const [copied, setCopied] = useState(false);
@@ -87,15 +85,10 @@ export default function Footer({
           </nav>
         </div>
 
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-paper/20 pt-6 font-body text-[0.625rem] uppercase tracking-[0.18em] text-paper/50 md:text-xs">
+        <div className="mt-20 border-t border-paper/20 pt-6 font-body text-[0.625rem] uppercase tracking-[0.18em] text-paper/50 md:text-xs">
           <span>
             {profile.name} — {profile.location}
           </span>
-          <Link
-            href={previousHref}
-            className="transition-colors hover:text-apricot">
-            Previous edition ↗
-          </Link>
         </div>
       </div>
     </footer>

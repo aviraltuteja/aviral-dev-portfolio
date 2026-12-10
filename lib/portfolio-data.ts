@@ -11,10 +11,21 @@ export const profile = {
   location: "Delhi, India",
   email: "aviraltuteja@gmail.com",
   resume:
-    "https://drive.google.com/file/d/1PTN3Gno-ueNVDeiTq091FEz8It_Vz0mq/view?usp=sharing",
+    "https://drive.google.com/file/d/14R5YBnlQHK_Vg42nDC2Ng5sbsBUSkMps/view?usp=sharing",
   available: true,
-  lede: "I gravitate toward startups, where I get to wear several hats and own a feature end to end — from the first commit to the final polish. Mostly TypeScript and Postgres, occasionally Flask, always closer to what the user actually feels.",
+  lede: "I gravitate toward startups, where I get to wear several hats and own a feature end to end — from the first commit to the final polish. I care as much about how a product feels to use as how it works under the hood.",
 } as const;
+
+/** Update these titles when your latest song, current book, or latest movie changes. */
+export const currently = [
+  { kind: "listening", label: "Last streamed", title: "Innuendo — Queen" },
+  {
+    kind: "reading",
+    label: "Reading",
+    title: "A Philosophy of Software Design — John Ousterhout",
+  },
+  { kind: "watching", label: "Last watched", title: "Bluffmaster (2005)" },
+] as const;
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/aviraltuteja" },
@@ -29,16 +40,16 @@ export const colophon = [
     value: "SDE2 at Unravel.tech, building multi-agent AI systems.",
   },
   {
-    label: "Reaching for",
-    value: "Next.js, TypeScript, Prisma, Postgres, Docker.",
+    label: "Looking for",
+    value: "Meaningful problems. Products worth building.",
+  },
+  {
+    label: "How I learn",
+    value: "Build something. Get stuck. Figure it out. Repeat.",
   },
   {
     label: "Also",
     value: "Screenwriter — 'Nemesis' took best script at four festivals.",
-  },
-  {
-    label: "Since",
-    value: "First lines of HTML in a school IT club, 2010.",
   },
 ] as const;
 
@@ -54,11 +65,11 @@ export const tools = [
   { name: "Prisma", key: "prisma" },
   { name: "PostgreSQL", key: "postgres" },
   { name: "Jotai", key: "jotai" },
-  { name: "Redux", key: "redux" },
+  { name: "DSPy", key: "dspy" },
   { name: "UI/UX", key: "uiux" },
   { name: "Technical SEO", key: "seo" },
   { name: "Docker", key: "docker" },
-  { name: "Flask", key: "flask" },
+  { name: "FastAPI", key: "fastapi" },
 ] as const;
 
 export type Work = {
@@ -85,7 +96,7 @@ export const work: Work[] = [
       "Built production multi-agent AI systems with DSPy, RAG, streaming widgets, and evaluation-led iteration.",
     detail:
       "Designed and shipped a portfolio of DSPy-based agents, including workflow selection, ReAct tool-use orchestration, and domain workflows for CRM context, meeting prep, and hygiene automation. Built Pinecone-backed semantic search and RAG pipelines, shipped streaming inline Chart.js widgets, and improved observability/data infrastructure with Langfuse instrumentation and Snowflake-backed repositories.",
-    tools: ["TypeScript", "PostgreSQL", "Flask", "Docker", "API Development"],
+    tools: ["DSPy", "CrewAI", "FastAPI", "PostgreSQL", "Docker"],
   },
   {
     id: 1,
@@ -198,7 +209,7 @@ export const cycle = [
   {
     phase: "Learn",
     caption: "Pick up whatever the problem needs",
-    body: "Pusher, Flask, Figma, Django — none of them were on my CV the week before I shipped something with them. Starting from zero on a tool is not the risky part of a project; pretending you already know it is.",
+    body: "DSPy, Celery, Snowflake, Figma, Django — none of them were on my CV the week before I shipped something with them. Starting from zero on a tool is not the risky part of a project; pretending you already know it is.",
   },
   {
     phase: "Implement",
@@ -208,15 +219,24 @@ export const cycle = [
   {
     phase: "Iterate",
     caption: "Then measure, and go again",
-    body: "The Surety Seven landing page did not gain 200% of its impressions on the first pass. It gained them on the revisit, once there was real search data to design against.",
+    body: "Shipping is where assumptions meet real use. I look for what slows people down, question what seemed obvious, and use what I learn to make the next version better.",
   },
 ] as const;
 
 /**
- * Field notes — the six stories from the pre-redesign `explanation.tsx`, each
- * tagged with what it actually cost to learn.
+ * Field notes — selected engineering stories, each tagged with the tools involved.
  */
 export const fieldNotes = [
+  {
+    title: "From conversation to document",
+    learned: "Multi-agent systems · AgentCore",
+    body: "Built document-generation agents for a multi-agent chatbot, using AgentCore sandboxing to create files safely. Paired streaming updates with document previews to bring the experience of OpenAI and Anthropic's tools into the product.",
+  },
+  {
+    title: "Charts that stream with the conversation",
+    learned: "DSPy · Concurrent streaming",
+    body: "Recreated Anthropic-style widget streaming with DSPy: specialist agents generate interactive charts while the answer keeps flowing. Reserved each widget's place before rendering, keeping replies in order even when charts finish at different times.",
+  },
   {
     title: "Real-time chat, learned on the job",
     learned: "Pusher · WebSockets",
@@ -233,25 +253,16 @@ export const fieldNotes = [
     body: "Unfamiliar with Figma at the start, I took ownership of the redesign anyway — clean, modern interfaces with technical SEO baked in. That work is the direct ancestor of this portfolio's design.",
   },
   {
-    title: "Automating document generation",
-    learned: "DocX",
-    body: "Built a tool that generates the staple case documents automatically. It removed a standing manual task from the operations team and saved the company a genuinely silly number of hours.",
-  },
-  {
     title: "Interactive prototypes for student demos",
     learned: "React · Docker",
     body: "As an intern, I built prototypes for a demo platform covering in-browser coding, chatbot interaction, video, and submissions — integrating ReactMUI, CodeMirror, ReactPdf, and ReactYoutube while collaborating on Python API integration.",
   },
-  {
-    title: "Notifications that point somewhere",
-    learned: "WebSockets",
-    body: "Added an access-request feature over WebSockets, then tagged notifications so an alert routes to the specific tab and subtab it concerns instead of dumping the user on a dashboard.",
-  },
+
 ] as const;
 
-/** Closing statement on the about page, carried over from `experience.tsx`. */
+/** Closing statement on the about page. */
 export const aboutThesis =
-  "I've always gravitated towards startups because I thrive where I can expand my horizons, wear multiple hats, and contribute directly to what users see and feel. I enjoy taking ownership of features end-to-end — from the first commit to the final polish — and making decisions that have real impact. It's about more than just code; it's about crafting experiences that matter.";
+  "I'm drawn to teams where ideas can come from anyone and good questions carry more weight than job titles. Where I can sit close to the problem, challenge an assumption, and change direction when the evidence calls for it.";
 
 /* ---------------------------------------------------------------- journey */
 

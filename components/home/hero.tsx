@@ -16,10 +16,10 @@ export default function Hero(): React.ReactElement {
           <span>
             {profile.role} — {profile.location}
           </span>
-          <span className="hidden md:inline">Portfolio, Vol. II</span>
+          <span className="hidden md:inline">Engineer · Writer · Musician</span>
         </div>
 
-        <div className="grid gap-12 pt-10 md:grid-cols-12 md:gap-10 md:pt-16">
+        <div className="grid gap-12 pt-10 md:grid-cols-12 md:gap-10 md:pr-8 md:pt-16 lg:pr-16">
           {/* Voice */}
           <div className="md:col-span-7">
             <p className="text-xs uppercase tracking-[0.18em] text-terracotta">
@@ -51,8 +51,8 @@ export default function Hero(): React.ReactElement {
           </div>
 
           {/* Portrait */}
-          <div className="md:col-span-5 md:justify-self-end">
-            <div className="relative w-48 shadow-[10px_10px_0_0_var(--color-apricot)] md:w-full md:max-w-[22rem]">
+          <div className="w-48 md:col-span-5 md:w-full md:max-w-[22rem] md:justify-self-end">
+            <div className="relative shadow-[10px_10px_0_0_var(--color-apricot)]">
               <div className="duotone relative aspect-square overflow-hidden rounded-full border-4 border-sage">
                 <Image
                   src={myphoto}
@@ -69,11 +69,11 @@ export default function Hero(): React.ReactElement {
         </div>
 
         {/* Colophon */}
-        <dl className="mt-16 grid gap-px border-t-2 border-sage pt-px md:mt-24 md:grid-cols-4">
+        <dl className="mt-16   grid gap-px border-t-2 border-sage pt-px md:mt-24 md:grid-cols-4">
           {colophon.map((item) => (
             <div
               key={item.label}
-              className="border-b border-sage/20 py-5 md:border-b-0 md:border-r md:pr-6 md:last:border-r-0">
+              className="border-b border-sage/20 py-5 px-3 md:border-b-0 md:border-r md:pr-6 md:last:border-r-0">
               <dt className="text-xs uppercase tracking-[0.18em] text-terracotta">
                 {item.label}
               </dt>

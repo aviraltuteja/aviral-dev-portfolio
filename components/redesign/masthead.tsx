@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile } from "@/lib/portfolio-data";
+import Availability from "./availability";
 
 const links = [
   { label: "About", href: "/about" },
@@ -43,21 +44,23 @@ export default function Masthead(): React.ReactElement {
             );
           })}
           {profile.available && (
-            <span className="flex items-center gap-2 border-l border-sage/20 pl-6 text-xs uppercase tracking-[0.18em] text-sage/70">
-              <span className="size-2 rounded-full bg-success" />
-              Available
-            </span>
+            <div className="border-l border-sage/20 pl-6">
+              <Availability />
+            </div>
           )}
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label="Toggle menu"
-          className="text-xs uppercase tracking-[0.18em] text-sage md:hidden">
-          {open ? "Close" : "Menu"}
-        </button>
+        <div className="flex items-center gap-6 md:hidden">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label="Toggle menu"
+            className="text-xs uppercase tracking-[0.18em] text-sage">
+            {open ? "Close" : "Menu"}
+          </button>
+          {profile.available && <Availability />}
+        </div>
       </div>
 
       {open && (

@@ -22,7 +22,7 @@ export default function Home(): ReactElement {
         <Hero />
         <Ticker />
         <InkFlood />
-        <Receipts />
+
         <SelectedWork />
         <PullQuote />
         <Footer previousHref="/v1" />

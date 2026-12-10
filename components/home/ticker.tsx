@@ -5,12 +5,13 @@ const items = [
   "Prisma",
   "PostgreSQL",
   "Docker",
-  "Flask",
+
   "Django",
   "Tailwind",
   "Framer Motion",
   "Technical SEO",
-  "Plotly",
+  "CrewAI",
+  "DSPy",
 ];
 
 /**

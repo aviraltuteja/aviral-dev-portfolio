@@ -6,7 +6,7 @@ import {
   useMotionTemplate,
   useScroll,
   useTransform,
-  type MotionValue,
+
 } from "framer-motion";
 
 const LINE_ONE = "Jack of all trades, master of none.";
@@ -28,7 +28,7 @@ export default function InkFlood(): React.ReactElement {
   const flood = useTransform(scrollYProgress, [0.12, 0.68], [0, 100], {
     clamp: true,
   });
-  const floodHeight = useMotionTemplate`${flood}%`;
+  const floodScale = useTransform(flood, [0, 100], [0, 1]);
 
   // The flood rises from the bottom, so the inverted copy is revealed by
   // clipping away everything above the ink line.
@@ -41,17 +41,17 @@ export default function InkFlood(): React.ReactElement {
         {/* The ink */}
         <motion.div
           aria-hidden
-          style={{ height: floodHeight }}
-          className="absolute inset-x-0 bottom-0 bg-sage"
+          style={{ scaleY: floodScale }}
+          className="absolute inset-0 origin-bottom bg-sage"
         />
 
-        <Copy progress={scrollYProgress} tone="sage" />
+        <Copy tone="sage" />
 
         <motion.div
           aria-hidden
           style={{ clipPath: invertedClip, WebkitClipPath: invertedClip }}
-          className="absolute inset-0 flex items-center justify-center">
-          <Copy progress={scrollYProgress} tone="paper" />
+          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+          <Copy tone="paper" />
         </motion.div>
       </div>
     </section>
@@ -59,18 +59,16 @@ export default function InkFlood(): React.ReactElement {
 }
 
 function Copy({
-  progress,
   tone,
 }: {
-  progress: MotionValue<number>;
   tone: "sage" | "paper";
 }): React.ReactElement {
-  const words = LINE_TWO.split(" ");
+
   const isSage = tone === "sage";
 
   return (
     <div
-      className={`relative z-10 max-w-5xl px-6 text-center font-display tracking-tight md:px-12 ${
+      className={`relative z-10 w-full max-w-[92rem] px-6 text-center font-display tracking-tight md:px-12 ${
         isSage ? "text-sage" : "text-paper"
       }`}>
       <p
@@ -84,34 +82,10 @@ function Copy({
         {LINE_ONE}
       </p>
 
-      <p className="mt-4 flex flex-wrap justify-center gap-x-[0.28em] gap-y-1 text-[2.25rem] leading-[1.05] md:text-6xl xl:text-7xl">
-        {words.map((word, i) => (
-          <Word
-            key={i}
-            progress={progress}
-            range={[0.2 + (i / words.length) * 0.5, 0.2 + ((i + 1) / words.length) * 0.5]}>
-            {word}
-          </Word>
-        ))}
+      <p className="mt-4 text-[2.25rem] leading-[1.05] text-paper md:text-6xl xl:text-7xl">
+        {LINE_TWO}
       </p>
     </div>
   );
 }
 
-function Word({
-  children,
-  progress,
-  range,
-}: {
-  children: React.ReactNode;
-  progress: MotionValue<number>;
-  range: [number, number];
-}): React.ReactElement {
-  const opacity = useTransform(progress, range, [0.18, 1], { clamp: true });
-
-  return (
-    <motion.span style={{ opacity }} className="inline-block">
-      {children}
-    </motion.span>
-  );
-}

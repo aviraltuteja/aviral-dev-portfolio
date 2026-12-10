@@ -7,13 +7,13 @@ import {
   SiPrisma,
   SiPostgresql,
   SiDocker,
-  SiFlask,
-  SiRedux,
   SiTypescript,
 } from "react-icons/si";
 import { FaReact, FaCss3Alt } from "react-icons/fa";
-import { Palette, SearchCheck, Atom } from "lucide-react";
+import { Palette, SearchCheck, Atom, Bot, Workflow, Zap } from "lucide-react";
 import { tools, work, type Work } from "@/lib/portfolio-data";
+
+const professionalWork = work.filter((item) => item.role !== "Personal Project");
 
 /** Icons inherit currentColor so they take Deep Sage or Warm Paper from context. */
 const icons: Record<string, React.ReactElement> = {
@@ -24,20 +24,21 @@ const icons: Record<string, React.ReactElement> = {
   prisma: <SiPrisma size={26} />,
   postgres: <SiPostgresql size={26} />,
   jotai: <Atom size={26} />,
-  redux: <SiRedux size={26} />,
   uiux: <Palette size={26} />,
   seo: <SearchCheck size={26} />,
   docker: <SiDocker size={26} />,
-  flask: <SiFlask size={26} />,
+  dspy: <Bot size={26} />,
+  crewai: <Workflow size={26} />,
+  fastapi: <Zap size={26} />,
 };
 
 export default function SelectedWork(): React.ReactElement {
   const [activeTool, setActiveTool] = useState<string | null>(null);
-  const [openId, setOpenId] = useState<number | null>(work[0].id);
+  const [openId, setOpenId] = useState<number | null>(professionalWork[0].id);
 
   const filtered = activeTool
-    ? work.filter((item) => item.tools.includes(activeTool))
-    : work;
+    ? professionalWork.filter((item) => item.tools.includes(activeTool))
+    : professionalWork;
 
   return (
     <section id="work" className="bg-paper px-6 py-16 md:px-12 md:py-24">
@@ -173,7 +174,7 @@ function IndexRow({
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: "easeInOut" }}
             className="overflow-hidden">
-            <div className="grid gap-8 px-2 pb-10 md:grid-cols-12 md:px-4 md:pl-[3rem]">
+            <div className="grid gap-8 px-2 pb-10 pt-2 md:grid-cols-12 md:px-4 md:pl-[3rem]">
               <p className="max-w-[68ch] font-body text-base leading-relaxed text-sage/85 md:col-span-7">
                 {item.detail}
               </p>
@@ -193,9 +194,9 @@ function IndexRow({
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 border-b-2 border-terracotta pb-1 font-body text-xs uppercase tracking-[0.18em] text-terracotta transition-colors hover:text-sage hover:border-sage">
+                  className="mt-6 inline-flex items-center gap-2 border-b-2 border-sage pb-1 font-body text-xs uppercase tracking-[0.18em] text-sage transition-colors hover:text-sage/70 hover:border-sage/70">
                   Visit
-                  <span aria-hidden>↗</span>
+                  <span aria-hidden className="text-lg leading-none">↗</span>
                 </a>
               </div>
             </div>

@@ -48,9 +48,8 @@ body {
   color: var(--color-sage);
 }
 
-/* Duotone (REDESIGN.md §5): grayscale the photo, multiply it onto an apricot
-   ground for the highlights, then lift the shadows to sage with `lighten`.
-   Every photo therefore resolves to two inks from the palette. */
+/* Soft duotone (REDESIGN.md §5): retain some original color over an apricot
+   ground, then gently lift the shadows toward sage with `lighten`. */
 .duotone {
   position: relative;
   isolation: isolate;
@@ -58,7 +57,7 @@ body {
 }
 
 .duotone img {
-  filter: grayscale(1) contrast(1.06);
+  filter: grayscale(0.7) brightness(1.2) contrast(0.9);
   mix-blend-mode: multiply;
 }
 
@@ -67,6 +66,7 @@ body {
   position: absolute;
   inset: 0;
   background-color: var(--color-sage);
+  opacity: 0.75;
   mix-blend-mode: lighten;
   pointer-events: none;
 }

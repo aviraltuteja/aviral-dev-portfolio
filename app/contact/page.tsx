@@ -1,5 +1,6 @@
 import React from "react";
-import Link from "next/link";
+import { ArrowUpRight, FileText } from "lucide-react";
+
 import Channels from "@/components/contact/channels";
 import { profile } from "@/lib/portfolio-data";
 
@@ -40,6 +41,26 @@ export default function ContactPage(): React.ReactElement {
               like the role, say what you&rsquo;re building and I&rsquo;ll reply
               properly.
             </p>
+
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-10 flex w-full items-center gap-4 border-2 border-sage bg-sage px-5 py-4 text-paper transition-colors hover:bg-paper hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage sm:w-fit">
+              <FileText aria-hidden="true" className="size-6 shrink-0" strokeWidth={1.5} />
+              <span className="flex-1">
+                <span className="block text-xs uppercase tracking-[0.18em]">
+                  View résumé
+                </span>
+                <span className="mt-1 block text-xs opacity-70">
+                  Experience &amp; qualifications
+                </span>
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="ml-4 size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+              />
+            </a>
           </div>
 
           <div className="md:col-span-7">
@@ -48,15 +69,10 @@ export default function ContactPage(): React.ReactElement {
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[92rem] flex-wrap items-center justify-between gap-4 border-t border-sage/20 px-6 py-6 font-body text-[0.625rem] uppercase tracking-[0.18em] text-sage/50 md:px-12 md:text-xs">
+      <div className="mx-auto w-full max-w-[92rem] border-t border-sage/20 px-6 py-6 font-body text-[0.625rem] uppercase tracking-[0.18em] text-sage/50 md:px-12 md:text-xs">
         <span>
           {profile.name} — {profile.location}
         </span>
-        <Link
-          href="/contact/v1"
-          className="transition-colors hover:text-terracotta">
-          Previous edition ↗
-        </Link>
       </div>
     </main>
   );

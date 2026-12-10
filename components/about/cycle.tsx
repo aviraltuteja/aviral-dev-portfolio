@@ -78,7 +78,9 @@ export default function Cycle(): React.ReactElement {
               </AnimatePresence>
             </div>
 
-            <p className="mt-10 flex items-center gap-3 border-t border-paper/20 pt-6 font-body text-xs uppercase tracking-[0.18em] text-paper/45">
+            <p
+                          aria-hidden={current.phase !== "Iterate"}
+                          className={`mt-10 flex items-center gap-3 border-t border-paper/20 pt-6 font-body text-xs uppercase tracking-[0.18em] text-paper/45 ${current.phase === "Iterate" ? "visible" : "invisible"}`}>
               <span aria-hidden className="text-apricot">
                 ↻
               </span>

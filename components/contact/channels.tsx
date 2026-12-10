@@ -3,10 +3,7 @@
 import { useState } from "react";
 import { profile, socials } from "@/lib/portfolio-data";
 
-const rows = [
-  ...socials.map((s) => ({ label: s.label, value: s.href, href: s.href })),
-  { label: "Résumé", value: "Google Drive", href: profile.resume },
-];
+const rows = socials.filter((social) => social.label !== "Instagram");
 
 /** Strip the protocol so the rows read as text rather than as URLs. */
 const display = (href: string) => href.replace(/^https?:\/\//, "");
@@ -62,7 +59,7 @@ export default function Channels(): React.ReactElement {
               {row.label}
             </span>
             <span className="flex-1 font-display text-2xl tracking-tight text-sage md:text-3xl">
-              {row.label === "Résumé" ? row.value : display(row.value)}
+              {display(row.href)}
             </span>
             <span aria-hidden className="shrink-0 text-terracotta">
               ↗
